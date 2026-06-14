@@ -1,0 +1,46 @@
+Taro Milk Tea
+Matcha Latte
+Brown Sugar Boba
+Mango Green Tea
+Classic Black Tea
+Matcha Slush
+Taro Slush
+Oreo Chocolate Slush
+Java Chip Frappuccino
+Caramel Macchiato
+Cold Brew Coffee
+Taro Coffee
+Matcha Coffee
+Mango Smoothie
+Strawberry Smoothie
+Oreo Slush
+Mango Milk Tea
+Strawberry Milk Tea
+Chocolate Milk Tea
+Vanilla Milk Tea
+Wintermelon Milk Tea
+Honeydew Milk Tea
+Taro Slush With Pearl
+Matcha Slush With Pearl
+Oreo Chocolate Slush With Pearl
+Mango Smoothie With Pearl
+Strawberry Smoothie With Pearl
+Oreo Slush With Pearl
+Java Chip Frappuccino With Pearl
+Caramel Macchiato With Pearl
+Cold Brew Coffee With Pearl
+Taro Coffee With Pearl
+Matcha Coffee With Pearl
+Taro Latte
+Taro Slush With Pearl and Cheese Foam
+Matcha Slush With Pearl and Cheese Foam
+Oreo Chocolate Slush With Pearl and Cheese Foam
+Mango Smoothie With Pearl and Cheese Foam
+Strawberry Smoothie With Pearl and Cheese Foam
+Oreo Slush With Pearl and Cheese Foam
+Java Chip Frappuccino With Pearl and Cheese Foam
+Caramel Macchiato With Pearl and Cheese Foam
+Cold Brew Coffee With Pearl and Cheese Foam
+Taro Coffee With Pearl and Cheese Foam
+Matcha Coffee With Pearl and Cheese Foam
+Taro Latte With Pearl and Cheese Foam

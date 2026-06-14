@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech Elite | Order Logs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #3b82f6;
+            --accent-neon: #22d3ee;
+            --bg-dark: #020617;
+            --card-glass: rgba(15, 23, 42, 0.75);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.98));
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+        }
+        .glass {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .tech-table {
+            color: #cbd5e1;
+        }
+        .tech-table th {
+            color: var(--accent-neon);
+            border-bottom: 2px solid rgba(34, 211, 238, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+        .nav-link-custom {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-link-custom:hover {
+            color: var(--accent-neon);
+        }
+    </style>
+</head>
+<body>
+    <header class="py-3 mb-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h3 class="mb-0 fw-bold text-uppercase" style="letter-spacing: 2px;">
+                <i class="bi bi-shield-lock text-primary"></i> Nexus<span class="text-primary">Tech</span>
+            </h3>
+            <nav class="d-flex gap-4 align-items-center">
+                <a href="/" class="nav-link-custom">Dashboard</a>
+                <a href="/tab" class="nav-link-custom">Services</a>
+                <a href="/order" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold">
+                    <i class="bi bi-plus-circle me-1"></i> PLACE ORDER
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="glass p-5">
+            <h3 class="fw-bold mb-4 text-center text-info text-uppercase" style="letter-spacing: 1px;">
+                <i class="bi bi-database-fill-gear me-2"></i>Database Order Logs
+            </h3>
+            <p class="text-secondary text-center small mb-5">Order records pulled from secure SQLite host.</p>
+
+            <div class="table-responsive">
+                <table class="table tech-table table-borderless align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer Name</th>
+                            <th>Drink Base</th>
+                            <th>Flavor Profile</th>
+                            <th>Topping Choice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if orders %}
+                            {% for order in orders %}
+                                <tr>
+                                    <td class="font-monospace text-secondary">{{ loop.index }}</td>
+                                    <td class="fw-bold text-light">{{ order.name }}</td>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-3 py-2">{{ order.drink }}</span></td>
+                                    <td><span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-20 px-3 py-2">{{ order.flavor }}</span></td>
+                                    <td><span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20 px-3 py-2">{{ order.topping }}</span></td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-secondary py-4">No database records detected.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

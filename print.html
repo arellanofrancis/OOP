@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech Elite | Order Confirmed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #3b82f6;
+            --accent-neon: #22d3ee;
+            --accent-purple: #c084fc;
+            --bg-dark: #020617;
+            --card-glass: rgba(15, 23, 42, 0.75);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(74, 222, 128, 0.1) 0%, transparent 60%),
+                linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.98));
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(74, 222, 128, 0.1);
+        }
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 12px 0;
+        }
+        .receipt-line:last-child {
+            border-bottom: none;
+        }
+        .highlight-text {
+            color: var(--accent-neon);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card text-center">
+        <div class="mb-4">
+            <i class="bi bi-patch-check-fill text-success" style="font-size: 4rem; filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));"></i>
+        </div>
+        <h3 class="fw-bold mb-2 text-success">ORDER REGISTERED</h3>
+        <p class="text-secondary small mb-4">Database commit successfully executed.</p>
+
+        <div class="bg-black bg-opacity-40 p-4 rounded-3 border border-secondary border-opacity-20 text-start mb-4">
+            <div class="receipt-line">
+                <span class="text-secondary">Identifier:</span>
+                <span class="highlight-text">{{ new_order.name }}</span>
+            </div>
+            <div class="receipt-line">
+                <span class="text-secondary">Drink Base:</span>
+                <span class="highlight-text">{{ new_order.drink }}</span>
+            </div>
+            <div class="receipt-line">
+                <span class="text-secondary">Flavor:</span>
+                <span class="highlight-text">{{ new_order.flavor }}</span>
+            </div>
+            <div class="receipt-line">
+                <span class="text-secondary">Topping:</span>
+                <span class="highlight-text">{{ new_order.topping }}</span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="/order" class="btn btn-outline-info rounded-pill px-4 fw-bold flex-grow-1">Order Again</a>
+            <a href="/list" class="btn btn-primary rounded-pill px-4 fw-bold flex-grow-1">View All</a>
+        </div>
+    </div>
+</body>
+</html>

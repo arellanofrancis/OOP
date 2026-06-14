@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- 14:) [PROTOCOL] The DOCTYPE defines the HTML version and protocol -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech Elite | Service Hub</title>
+
+    <!-- 3:) [FRAMEWORK] Bootstrap 5.3 CSS Framework -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-glow: #3b82f6;
+            --accent-neon: #22d3ee;
+            --accent-purple: #c084fc;
+            --bg-dark: #020617;
+            --card-glass: rgba(15, 23, 42, 0.75);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 0% 20%, rgba(192, 132, 252, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.98));
+            background-attachment: fixed;
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+
+        .glass {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 1.5rem;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), transparent, rgba(192, 132, 252, 0.2)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.4;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.25);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 211, 238, 0.15);
+        }
+
+        .glass:hover::after {
+            opacity: 1;
+        }
+
+        header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-link-custom {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--accent-neon);
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+        }
+
+        .tech-input {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+            transition: 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tech-input:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        output {
+            color: var(--accent-neon);
+            font-weight: bold;
+            font-family: monospace;
+            display: block;
+            margin-top: 10px;
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+        }
+
+        .form-check-input {
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-glow);
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+        }
+
+        fieldset {
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        legend {
+            float: none;
+            width: auto;
+            padding: 0 12px;
+            font-size: 0.9rem;
+            color: var(--accent-neon);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-neon), transparent);
+            margin: 2rem 0;
+            border: none;
+        }
+
+        /* Styled list for keyboard shortcut guide */
+        .neon-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .neon-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .neon-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent-neon);
+            text-shadow: 0 0 5px var(--accent-neon);
+        }
+
+        /* Keys Catalog <kbd> Keycap style */
+        kbd {
+            background: #1e293b;
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 2px 0 #1d4ed8, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: var(--accent-neon);
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.85em;
+            font-weight: bold;
+            padding: 2px 6px;
+            text-shadow: 0 0 5px rgba(34, 211, 238, 0.5);
+            margin: 0 2px;
+        }
+
+        select.tech-input option {
+            background: #0f172a;
+            color: white;
+        }
+
+        textarea.tech-input {
+            resize: none;
+        }
+
+        .tech-file-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #94a3b8;
+            border-radius: 10px;
+        }
+
+        .tech-file-input::-webkit-file-upload-button {
+            background: linear-gradient(90deg, var(--primary-glow), var(--accent-neon));
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 8px;
+            margin-right: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tech-file-input::-webkit-file-upload-button:hover {
+            box-shadow: 0 0 10px var(--accent-neon);
+        }
+
+        /* Definition List styling */
+        dt {
+            color: var(--accent-neon);
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        dd {
+            margin-left: 0;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h3 class="mb-0 fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 1.2rem;" title="Services Logo Interface">
+                <i class="bi bi-layers text-info"></i> Promo<span class="text-info">Tab</span>
+            </h3>
+            <nav class="d-flex gap-4 align-items-center">
+                <!-- 6:) Advice - Advisory title on local route mapping -->
+                <a href="/" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold" accesskey="d" title="Return to Dashboard System [Shortcut: Alt+d]">
+                    <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                </a>
+                <a href="/order" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-bold" title="Open beverage order form">
+                    <i class="bi bi-cup-straw me-1"></i> ORDER
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="row g-4">
+
+            <!-- MAIN CONTENT (LEFT) -->
+            <div class="col-lg-8">
+
+                <!-- 1. INVENTORY SEARCH SECTION -->
+                <div class="glass p-4 mb-4">
+                    <h6 class="text-info mb-3 text-uppercase small" style="letter-spacing: 1px;">
+                        <i class="bi bi-laptop me-2"></i>Inventory Search
+                    </h6>
+                    <!-- Datalist keys catalogue -->
+                    <input list="lenovo-laptops" name="myLaptop" class="tech-input" placeholder="Search Lenovo models (Legion, ThinkPad, Yoga)..." title="Live datalist auto-suggest catalog">
+                    <datalist id="lenovo-laptops">
+                        <option value="Lenovo Legion Pro 7i">
+                        <option value="Lenovo ThinkPad X1 Carbon">
+                        <option value="Lenovo Yoga 9i">
+                        <option value="Lenovo LOQ 15">
+                        <option value="Lenovo IdeaPad Slim 5">
+                    </datalist>
+                </div>
+
+                <!-- 2. SPECIAL OFFERS & USAGE -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="text-info mb-4 text-uppercase small"><i class="bi bi-gift me-2"></i>Laptop Offer Configuration</h5>
+
+                    <form method="GET" action="http://localhost/echo.py">
+                        <p class="mb-3 text-secondary">
+                            Include Premium Care 
+                            <input type="checkbox" name="Offer" value="PremiumCare" class="form-check-input ms-1 me-3" title="Toggle Premium Care Option">
+                            Include Accidental Damage Protection 
+                            <input type="checkbox" name="Offer" value="DamageProtection" class="form-check-input ms-1" title="Toggle Damage Protection Option">
+                        </p>
+
+                        <fieldset class="mb-4">
+                            <legend>Select Your Primary Usage</legend>
+                            <div class="ms-2">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="Usage" value="Office" id="usage1">
+                                    <label class="form-check-label small text-secondary" for="usage1">Office & Student</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="Usage" value="Creator" id="usage2">
+                                    <label class="form-check-label small text-secondary" for="usage2">Professional Creator</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="Usage" value="Gaming" id="usage3" checked>
+                                    <label class="form-check-label small text-secondary" for="usage3">High-End Gaming Core</label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm" title="Request custom usage discount configuration">
+                            Check Best Offers
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3. MAINTENANCE PACKAGES SECTION -->
+                <div class="glass p-4 mb-4">
+                    <h6 class="text-info mb-3 text-uppercase small" style="letter-spacing: 1px;">
+                        <i class="bi bi-tools me-2"></i>Maintenance Packages
+                    </h6>
+                    <form method="GET" action="http://localhost/echo.py">
+                        <div class="mb-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="Service" id="srv1">
+                                <label class="form-check-label small text-secondary" for="srv1">Deep Internal Cleaning & De-dusting</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="Service" id="srv2">
+                                <label class="form-check-label small text-secondary" for="srv2">Thermal Paste Replacement (Liquid Metal upgrade)</label>
+                            </div>
+                        </div>
+                        <fieldset class="mb-4">
+                            <legend>Service Level</legend>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="Lvl" value="Std" id="lvl1" checked>
+                                <label class="form-check-label small text-secondary" for="lvl1">Standard Maintenance diagnostics</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="Lvl" value="Elite" id="lvl2">
+                                <label class="form-check-label small text-secondary" for="lvl2">Elite Overclock Performance Overhaul</label>
+                            </div>
+                        </fieldset>
+                        <button type="submit" class="btn btn-outline-info w-100 rounded-pill fw-bold" accesskey="b" title="Submit service booking payload [Shortcut: Alt+b]">Book Service Node</button>
+                    </form>
+                </div>
+
+                <!-- 4. SYSTEM CUSTOMIZATION SECTION -->
+                <div class="glass p-4 mb-4">
+                    <h6 class="text-info mb-4 text-uppercase small" style="letter-spacing: 1px;">
+                        <i class="bi bi-sliders me-2"></i>Laptop Customization & Support
+                    </h6>
+                    <form method="GET" action="http://localhost/echo.py">
+                        <div class="row g-3 align-items-center mb-3">
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1 d-block">Chassis RGB Color Spectrum:</label>
+                                <input type="color" name="color" class="form-control form-control-color bg-transparent border-0 w-100" style="height: 48px;" title="RGB Hex Color Picker">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1 d-block">Overclock Fan Speed Range:</label>
+                                <input type="range" name="range" min="1" max="10" class="form-range" title="Fan Calibration slider">
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1 d-block">Scheduled Maintenance Time:</label>
+                                <input type="time" name="time" class="tech-input" title="Specify time window">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-secondary mb-1 d-block">Official Manual URL Source:</label>
+                                <input type="url" name="url" placeholder="https://download.lenovo.com/..." class="tech-input" required title="Target PDF Manual Link">
+                            </div>
+                        </div>
+
+                        <p class="mb-0"><input type="submit" value="Submit System Profile" class="btn btn-info rounded-pill px-4 fw-bold" title="Upload custom BIOS parameter map"></p>
+                    </form>
+                </div>
+
+                <!-- SELECT OPTIONS BOX & CUSTOMER PORTAL -->
+                <div class="row">
+                    <!-- LEFT BOX: Hardware Selection -->
+                    <div class="col-lg-6">
+                        <div class="glass p-4 mb-4 h-100">
+                            <h6 class="text-info mb-3 text-uppercase small" style="letter-spacing: 1px;">
+                                <i class="bi bi-cpu-fill me-2"></i>Hardware Tier Selection
+                            </h6>
+                            <form method="GET" action="http://localhost/echo.py">
+                                <div class="mb-3">
+                                    <label class="small text-secondary d-block mb-2">Storage Architecture:</label>
+                                    <select name="Storage Selector One" size="4" class="tech-input" title="SSD Drive Selector">
+                                        <optgroup label="SSD Technology">
+                                            <option value="SATA">SATA SSD</option>
+                                            <option value="NVME4" selected>NVMe Gen 4 SSD</option>
+                                            <option value="NVME5">NVMe Gen 5 SSD</option>
+                                            <option value="RAID">Dual RAID 0 Setup</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="small text-secondary d-block mb-2">Display Panel Type:</label>
+                                    <select name="Display Selector Two" class="tech-input" title="Display Hub Selector">
+                                        <optgroup label="Visual Hardware">
+                                            <option value="IPS">IPS 165Hz</option>
+                                            <option value="OLED">OLED 4K</option>
+                                            <option value="MINI" selected>Mini-LED 240Hz</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+
+                                <p class="mt-3 text-end mb-0"><input type="submit" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold" title="Commit hardware profiles"></p>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT BOX: Customer Portal -->
+                    <div class="col-lg-6">
+                        <div class="glass p-4 mb-4 h-100">
+                            <h6 class="text-info mb-4 text-uppercase small" style="letter-spacing: 1px;">
+                                <i class="bi bi-person-badge me-2"></i>Customer Portal
+                            </h6>
+                            <form method="GET" action="http://localhost/echo.py">
+                                <!-- 16:) dl, dt, dd elements -->
+                                <dl>
+                                    <dt>User Security Name:</dt>
+                                    <dd><input type="text" name="Name" class="tech-input" placeholder="Enter Username" required title="Sign-in Username"></dd>
+
+                                    <dt>Portal Passkey:</dt>
+                                    <dd><input type="password" name="Pwd" class="tech-input" placeholder="Enter Password" required title="Sign-in Password"></dd>
+
+                                    <dt>Zip Code Verification:</dt>
+                                    <dd><input type="text" name="Zip" size="5" maxlength="5" class="tech-input" style="width: 120px;" placeholder="00000" title="Security Check Zip"></dd>
+                                </dl>
+                                <div class="mt-4 text-end">
+                                    <input type="submit" name="Form" value="Login Gateway" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm" title="Authorize customer gateway access">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. CUSTOMER FEEDBACK -->
+                <div class="glass p-4 mb-5">
+                    <h6 class="text-info mb-3 text-uppercase small" style="letter-spacing: 1px;">
+                        <i class="bi bi-journal-text me-2"></i>Customer Feedback
+                    </h6>
+                    <form method="POST" action="http://localhost/echo.py">
+                        <textarea name="The Future of Laptops" rows="5" class="tech-input mb-3" placeholder="Leave a Secure Encrypted Comment..." title="Feedback comments section"></textarea>
+                        <div class="text-center">
+                            <input type="submit" value="Submit Notes" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm" title="Upload comment text to developer logs">
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- ASIDE: FLASH SALE CALCULATOR (RIGHT) -->
+            <aside class="col-lg-4">
+                <div class="glass p-4 sticky-top" style="top: 100px;">
+                    <h5 class="text-info mb-3"><i class="bi bi-lightning-charge me-2"></i>Flash Sale Deal</h5>
+
+                    <div class="text-center mb-3">
+                        <img src="laptops.png" alt="Lenovo Accessory Pack Deal" class="img-fluid rounded border border-secondary border-opacity-20 mb-3 shadow" style="max-height: 150px;" title="Lenovo Cyber Accessory Pack">
+                        <h6 class="fw-bold">Legion Accessory Bundle</h6>
+                        <p class="small text-secondary">Units remaining: <span class="text-warning">40 left</span></p>
+                    </div>
+
+                    <form method="GET" action="http://localhost/echo.py" oninput="sum.value=multiply(qty,price)">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Quantity Selection:</label>
+                            <input type="number" id="qty" name="Quantity" min="1" max="40" class="tech-input mb-2" placeholder="0" title="Quantity selector count">
+                            <input type="hidden" id="price" name="Unit Price" value="2499.00">
+                        </div>
+
+                        <div class="p-3 rounded bg-black bg-opacity-40 border border-primary border-opacity-40 mb-3 text-center">
+                            <span class="small text-secondary d-block mb-1">Total Amount Due:</span>
+                            <output name="sum" for="qty price">₱ 0.00</output>
+                        </div>
+
+                        <button type="submit" name="Offer" value="Purchase" class="btn btn-primary w-100 rounded-pill fw-bold" accesskey="p" title="Commit transaction order [Shortcut: Alt+p]">
+                            Purchase Now
+                        </button>
+                    </form>
+
+                    <!-- SYSTEM DIAGNOSTIC UPLOADER -->
+                    <div class="glass p-3 mt-4">
+                        <h6 class="text-info mb-2 small text-uppercase" style="letter-spacing: 1px;">
+                            <i class="bi bi-upload me-2"></i>Diagnostic Sync
+                        </h6>
+                        <form method="POST" action="http://localhost/upload.py" enctype="multipart/form-data">
+                            <input type="file" name="Upload" class="form-control form-control-sm tech-file-input mb-2" required title="Select diagnostics file">
+                            <button type="submit" class="btn btn-outline-info btn-sm w-100 rounded-pill fw-bold" title="Commit sync to server upload.py">
+                                Upload Diagnostic Logs
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 9:) ACCESS KEYS CATALOG -->
+                    <div class="glass p-3 mt-4">
+                        <h6 class="text-info mb-2 small text-uppercase" style="letter-spacing: 1px;">
+                            <i class="bi bi-keyboard me-2"></i>Access Keys Catalog
+                        </h6>
+                        <ul class="neon-list small text-secondary mb-0" style="font-size: 0.8rem;">
+                            <li><kbd>Alt</kbd> + <kbd>d</kbd> : Dashboard</li>
+                            <li><kbd>Alt</kbd> + <kbd>b</kbd> : Book Service</li>
+                            <li><kbd>Alt</kbd> + <kbd>p</kbd> : Purchase Deal</li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- 13:) [TEXT SIGNATURE] Address Footer -->
+    <footer class="mt-5 py-4 border-top border-secondary text-center">
+        <!-- Address tag for text signature -->
+        <address class="text-secondary small not-italic mb-0">
+            <strong>NexusTech Service Portal Node</strong><br>
+            900 Silicon Industrial Parkway, Sector-7 | support@nexustech.elite<br>
+            <span class="d-block mt-2 text-secondary" style="font-size: 0.65rem;">© 2026 NexusTech Elite | Secure Service Portal. SIGNATURE VERIFIED: <strong class="text-info font-monospace">MD5/8A9E3FF</strong></span>
+        </address>
+    </footer>
+
+    <script>
+        function multiply(q, p) {
+            let result = parseFloat(q.value) * parseFloat(p.value);
+            if (isNaN(result) || result < 1) {
+                return '₱ 0.00';
+            } else {
+                return '₱ ' + result.toLocaleString(undefined, { 
+                    minimumFractionDigits: 2, 
+                    maximumFractionDigits: 2 
+                });
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

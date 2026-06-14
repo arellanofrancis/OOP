@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- 14:) [PROTOCOL] The DOCTYPE defines the HTML version and protocol -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 6:) [ADVICE] Title attribute provides advisory information to browsers -->
+    <title title="NexusTech Elite - Future of Tech">NexusTech Elite | Cyber Interface</title>
+
+    <!-- 3:) [FRAMEWORK] Bootstrap 5.3 CSS Framework -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Using secure HTTPS protocol for fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-glow: #3b82f6;
+            --accent-neon: #22d3ee;
+            --accent-purple: #c084fc;
+            --bg-dark: #020617;
+            --card-glass: rgba(15, 23, 42, 0.75);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 80%, rgba(192, 132, 252, 0.08) 0%, transparent 40%),
+                linear-gradient(rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.98));
+            background-attachment: fixed;
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+
+
+        .glass {
+            background: var(--card-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 1.5rem;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), transparent, rgba(192, 132, 252, 0.2)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.4;
+            transition: opacity 0.4s ease;
+        }
+
+        .glass:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.25);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 211, 238, 0.1);
+        }
+
+        .glass:hover::after {
+            opacity: 1;
+        }
+
+        header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-link-custom {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--accent-neon);
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+        }
+
+        /* Meter Styling */
+        meter {
+            width: 100%;
+            height: 24px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            overflow: hidden;
+            display: block;
+        }
+
+        meter::-webkit-meter-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            border-radius: 8px;
+        }
+
+        meter::-webkit-meter-optimum-value {
+            background: linear-gradient(90deg, var(--primary-glow), var(--accent-neon));
+            box-shadow: 0 0 8px var(--accent-neon);
+            border-radius: 8px;
+        }
+
+        /* 24:) HTML5 Native Progress Bar Styling */
+        progress {
+            width: 100%;
+            height: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            display: block;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        progress::-webkit-progress-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        progress::-webkit-progress-value {
+            background: linear-gradient(90deg, #c084fc, #e879f9);
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.8);
+            border-radius: 8px;
+        }
+
+        /* 9:) Keyboard Key (<kbd>) Styling */
+        kbd {
+            background: #1e293b;
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 4px;
+            box-shadow: 0 2px 0 #1d4ed8, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: var(--accent-neon);
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.85em;
+            font-weight: bold;
+            padding: 2px 6px;
+            text-shadow: 0 0 5px rgba(34, 211, 238, 0.5);
+            margin: 0 2px;
+        }
+
+        .progress-bootstrap {
+            background: rgba(255, 255, 255, 0.05);
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-bootstrap {
+            background: linear-gradient(90deg, var(--primary-glow), var(--accent-neon));
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        dialog {
+            background: #020617;
+            color: white;
+            border: 2px solid var(--primary-glow);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.3);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        dialog::backdrop {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .tech-table {
+            color: #cbd5e1;
+        }
+
+        .tech-table th {
+            color: var(--accent-neon);
+            border-bottom: 2px solid rgba(34, 211, 238, 0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), var(--accent-neon), transparent);
+            margin: 2.5rem 0;
+            border: none;
+        }
+
+        fieldset {
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        legend {
+            float: none;
+            width: auto;
+            padding: 0 15px;
+            font-size: 1rem;
+            color: var(--accent-neon);
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Custom list style */
+        .neon-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .neon-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .neon-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--accent-neon);
+            text-shadow: 0 0 5px var(--accent-neon);
+        }
+
+        /* Order list styled console list */
+        .console-list {
+            counter-reset: console-counter;
+            list-style: none;
+            padding-left: 0;
+            font-family: monospace;
+        }
+
+        .console-list li {
+            counter-increment: console-counter;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .console-list li::before {
+            content: "0" counter(console-counter) ".";
+            color: var(--accent-purple);
+            text-shadow: 0 0 5px rgba(192, 132, 252, 0.5);
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 4:) [HEADER] Main Brand Section -->
+    <header class="py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h3 class="mb-0 fw-bold text-uppercase" style="letter-spacing: 2px;" title="NexusTech Logo Dashboard">
+                <i class="bi bi-shield-lock text-primary"></i> Nexus<span class="text-primary">Tech</span>
+            </h3>
+            <!-- 5:) [NAV] Primary Navigation Controls -->
+            <nav class="d-flex gap-4 align-items-center">
+                <!-- 10:) [LINK TARGET] target="_blank" with proper rel attribute, incorporating 6:) Advice -->
+                <a href="#inventory-sec" class="nav-link-custom" accesskey="i" title="Jump to hardware specs [Shortcut: Alt+i]">Inventory</a>
+                
+                <a href="https://www.lenovo.com/ph/en/?Redirect=False" target="_blank" rel="noopener noreferrer" class="nav-link-custom" accesskey="a" title="Visit official Lenovo website [Shortcut: Alt+a] [Target: External]">
+                    About <i class="bi bi-box-arrow-up-right" style="font-size: 0.75rem;"></i>
+                </a>
+
+                <!-- Navigation link toggling between pages, incorporating 6:) Advice -->
+                <a href="/tab" class="btn btn-outline-info btn-sm rounded-pill px-3 fw-bold" accesskey="s" title="Open maintenance configuration form [Shortcut: Alt+s]">
+                    <i class="bi bi-layers me-1"></i> SERVICES
+                </a>
+
+                <!-- Order link pointing to Flask route -->
+                <a href="/order" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-bold" title="Open beverage order form">
+                    <i class="bi bi-cup-straw me-1"></i> ORDER
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <div class="row g-5">
+
+            <!-- Left Content Column -->
+            <div class="col-lg-8">
+
+                <!-- 20:) [FIGURE] and 18:) [IMAGE] wrapper -->
+                <figure class="glass p-2">
+                    <img src="leg.jpg" alt="Lenovo Legion V High-End Gaming Laptop" class="img-fluid rounded-4 mb-3" title="Lenovo Legion V Premium Hardware View">
+                    <figcaption class="p-3">
+                        <h2 class="fw-bold">Lenovo Legion V <em>2025</em></h2>
+                        <p class="text-secondary mb-3">Engineered for the elite. Experience <strong>unmatched</strong> processing power, combined with active liquid metal thermal control mechanisms.</p>
+                        
+                        <!-- 16:) [LIST ol,ul,dl] - Unordered List Addition -->
+                        <h6 class="text-info text-uppercase fw-bold mb-2 small" style="letter-spacing: 1px;"><i class="bi bi-box-seam me-2"></i>Bundle Inclusions:</h6>
+                        <ul class="neon-list text-secondary mb-2">
+                            <li>Legion Performance RGB Mouse</li>
+                            <li>Tactical Armored Backpack</li>
+                            <li>Legion H300 Cybernet Headset</li>
+                            <li>3-Year Lenovo Premium Care Warranty</li>
+                        </ul>
+                    </figcaption>
+                </figure>
+
+                <hr class="separator">
+
+                <!-- 15:) [TABLE] Hardware Data -->
+                <div class="glass p-4 mb-4" id="inventory-sec">
+                    <h5 class="text-primary mb-4" title="Hardware specs matrix"><i class="bi bi-cpu me-2"></i>Hardware Specifications</h5>
+                    <table class="table tech-table table-borderless align-middle">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Technology</th>
+                                <th>Benchmark Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Processing Core</td>
+                                <td>Neural Core i9 Extreme</td>
+                                <td><span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-20 px-3 py-2">99th Percentile</span></td>
+                            </tr>
+                            <tr>
+                                <td>Graphics Architecture</td>
+                                <td>RTX Ultra 5090 Liquid Core</td>
+                                <td><span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-20 px-3 py-2">Ray-Tracing Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Memory Hub</td>
+                                <td>64GB LPDDR5X HyperCore</td>
+                                <td><span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20 px-3 py-2">8500 MT/s Dual Channel</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 11:) [METER] & 24:) [PROGRESS] Compare Section -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="glass p-4 h-100">
+                            <label class="mb-2 text-info fw-bold small text-uppercase" style="letter-spacing: 1px;">Processor Thermal Load</label>
+                            <!-- HTML5 Native Meter -->
+                            <meter value="0.6" low="0.3" high="0.8" optimum="0.5" title="Core Heat Level meter"></meter>
+                            <div class="d-flex justify-content-between mt-2">
+                                <small class="text-secondary">Status: Optimized</small>
+                                <small class="text-info fw-bold">60% Load</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass p-4 h-100">
+                            <label class="mb-2 text-purple fw-bold small text-uppercase" style="letter-spacing: 1px; color: var(--accent-purple);">GPU Pipeline Latency</label>
+                            <!-- 24:) Native HTML5 Progress Element -->
+                            <progress value="45" max="100" title="Frame Latency percentage"></progress>
+                            <div class="d-flex justify-content-between mt-2">
+                                <small class="text-secondary">Syncing pipelines...</small>
+                                <small class="text-purple fw-bold" style="color: var(--accent-purple);">45 ms</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17:) [AUDIO] & 26:) [VIDEO] Integration -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="mb-3 text-primary"><i class="bi bi-broadcast me-2"></i>Media Integrations</h5>
+                    
+                    <div class="mb-4">
+                        <label class="mb-2 small text-secondary">Promotional Reel (Video Controls & Track Integration):</label>
+                        <video controls class="w-100 rounded-3 shadow border border-secondary border-opacity-20" title="Lenovo Legion V promotional high-fidelity reel">
+                            <source src="videoplayback.mp4" type="video/mp4">
+                            <source src="videoplayback.webm" type="video/webm">
+                            <track src="video.vtt" kind="subtitles" srclang="en" label="English" default>
+                            Your browser does not support the video element.
+                        </video>
+                    </div>
+
+                    <div>
+                        <label class="mb-2 small text-secondary">System Startup Audio Waveform:</label>
+                        <!-- Native Audio Controls -->
+                        <audio controls class="w-100" title="Audio interface soundboard">
+                            <source src="p!audio.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- 23:) [OBJECT PDF] -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="text-primary mb-3"><i class="bi bi-file-pdf me-2"></i>Sales & Market Report</h5>
+                    <object data="png2pdf.pdf" type="application/pdf" width="100%" height="400px" title="Quarterly Sales PDF Overview">
+                        <param name="view" value="FitH">
+                        <div class="p-4 text-center text-warning">
+                            PDF Viewer is not supported by your browser. 
+                            <a href="png2pdf.pdf" class="btn btn-outline-warning btn-sm rounded-pill mt-2">Download Document Instead</a>
+                        </div>
+                    </object>
+                </div>
+
+                <!-- 21:) [IFRAME] - Missing Iframe Addition -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="text-primary mb-3"><i class="bi bi-terminal-fill me-2"></i>Network Security Console</h5>
+                    <!-- Iframe displaying terminal_status.html via Flask -->
+                    <iframe src="/terminal_status" title="NexusTech Live Security Telemetry Node" width="100%" height="200px" style="border: none; border-radius: 10px; background: #020617;"></iframe>
+                    <small class="text-secondary d-block mt-2">Local secure frame synced with telemetry sensors.</small>
+                </div>
+
+                <!-- 22:) [IMAGE MAP] -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="text-primary mb-3"><i class="bi bi-map-fill me-2"></i>Interactive Keyboard Sensors</h5>
+                    <img src="lenovo.png" class="img-fluid rounded border border-secondary border-opacity-20" usemap="#hardware-map" alt="Lenovo Legion keyboard map blueprint" title="Interactive click zones map">
+                    <map name="hardware-map">
+                        <area shape="default" href="https://www.lenovo.com/ph/en/search?fq=&text=keyboard&rows=20" target="_blank" rel="noopener noreferrer" alt="Lenovo Keyboard Search" title="Shop Lenovo Keyboards [Target: External]">
+                    </map>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Content -->
+            <aside class="col-lg-4">
+                
+                <!-- 25:) [VECTOR] SVG Graphic Representation -->
+                <div class="glass p-4 mb-4">
+                    <h5 class="text-primary mb-3"><i class="bi bi-image me-2"></i>Vector Blueprint</h5>
+                    <!-- Embed lappy.svg directly as vector graphic component -->
+                    <div class="bg-black bg-opacity-40 p-2 rounded-3 border border-secondary border-opacity-20 text-center">
+                        <object data="lappy.svg" type="image/svg+xml" class="img-fluid rounded" style="filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.45)) hue-rotate(180deg); max-height: 200px;" title="Hardware SVG vector layout blueprint"></object>
+                    </div>
+                    <small class="text-secondary d-block mt-2 text-center">High-resolution vector layout schematic.</small>
+                </div>
+
+                <div class="glass p-4 mb-4 sticky-top" style="top: 100px;">
+                    <h5 class="text-primary mb-4"><i class="bi bi-cpu-fill me-2"></i>System Console</h5>
+
+                    <!-- SVG Graphic Indicator (Security badge) -->
+                    <div class="text-center mb-4">
+                        <a href="lappy.svg" target="_blank" title="Verify System Vector Integrity (Opens raw SVG)">
+                            <svg width="100" height="100" viewBox="0 0 100 100"
+                                style="filter: drop-shadow(0 0 10px #3b82f6); cursor: pointer;">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#3b82f6" stroke-width="2"
+                                    stroke-dasharray="283" stroke-dashoffset="75">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 50 50"
+                                        to="360 50 50" dur="12s" repeatCount="indefinite" />
+                                </circle>
+                                <path d="M30 50 L45 65 L70 35" stroke="#22d3ee" stroke-width="5" fill="none"
+                                    stroke-linecap="round" />
+                                <circle cx="50" cy="50" r="3" fill="#22d3ee" />
+                            </svg>
+                        </a>
+                        <p class="small text-uppercase mt-2 text-primary fw-bold" style="letter-spacing: 2px;">
+                            Security Verified
+                        </p>
+                    </div>
+
+                    <!-- 16:) [LIST ol,ul,dl] - Ordered List Addition -->
+                    <h6 class="text-info text-uppercase fw-bold mb-3 small" style="letter-spacing: 1px;"><i class="bi bi-shield-check me-2"></i>Boot Diagnostics Check:</h6>
+                    <ol class="console-list mb-4">
+                        <li>Security Kernel Handshake</li>
+                        <li>EEC Memory Calibration</li>
+                        <li>Virtual Port Encryption</li>
+                        <li>Graphics Framework Rendering</li>
+                    </ol>
+
+                    <p class="small text-secondary mb-3">Authorize terminal actions using direct root access keys.</p>
+
+                    <!-- 19:) [DIALOG/BUTTON] trigger button -->
+                    <button class="btn btn-primary w-100 py-3 rounded-pill fw-bold"
+                        onclick="document.getElementById('security-dialog').showModal()" accesskey="t" title="Access Secure Terminal [Shortcut: Alt+t]">
+                        <i class="bi bi-terminal me-2"></i>Access Terminal
+                    </button>
+
+                    <!-- dialog window popup -->
+                    <dialog id="security-dialog">
+                        <h4 class="fw-bold mb-3 text-info">Admin Authorization</h4>
+                        <p class="small text-secondary mb-3">Input secure credentials for host overriding.</p>
+                        <input type="password" class="form-control bg-dark border-secondary text-white mb-3"
+                            placeholder="Access Code">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-danger flex-grow-1"
+                                onclick="this.closest('dialog').close()" title="Abort authentication session">Abort</button>
+                            <button class="btn btn-primary flex-grow-1"
+                                onclick="alert('Access Granted'); this.closest('dialog').close()" accesskey="c" title="Confirm credential submission [Shortcut: Alt+c]">Confirm</button>
+                        </div>
+                    </dialog>
+                </div>
+
+                <!-- 9:) [KEYS CATALOG] Keyboard Shortcuts Display Card -->
+                <div class="glass p-4 mt-4">
+                    <h5 class="text-primary mb-3"><i class="bi bi-keyboard me-2"></i>Access Keys Catalog</h5>
+                    <div class="small text-secondary mb-3">Global shortcuts mapped across the system node:</div>
+                    <ul class="neon-list small text-secondary">
+                        <li><kbd>Alt</kbd> + <kbd>i</kbd> : Jump to Specs</li>
+                        <li><kbd>Alt</kbd> + <kbd>s</kbd> : Open Services</li>
+                        <li><kbd>Alt</kbd> + <kbd>a</kbd> : Lenovo Portal</li>
+                        <li><kbd>Alt</kbd> + <kbd>t</kbd> : Access Terminal</li>
+                        <li><kbd>Alt</kbd> + <kbd>c</kbd> : Confirm Auth</li>
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- 13:) [TEXT SIGNATURE] Structured Footer with address signature -->
+    <footer class="mt-5 py-5 border-top border-secondary">
+        <div class="container text-center">
+            <div class="mb-4">
+                <span class="badge border border-primary text-primary px-3 py-2 mx-1">S - System Active</span>
+                <span class="badge border border-info text-info px-3 py-2 mx-1">A - Admin Authenticated</span>
+            </div>
+            <!-- Address tag for textual signature -->
+            <address class="text-secondary small not-italic">
+                <strong>NexusTech Elite Global</strong><br>
+                900 Silicon Industrial Parkway, Sector-7<br>
+                <i class="bi bi-envelope me-1"></i> <a href="mailto:admin@nexustech.elite" class="text-info nav-link-custom" title="Direct support email">admin@nexustech.elite</a> | <i class="bi bi-telephone me-1"></i> +1 (555) NEXUS-SYS<br>
+                <span class="d-block mt-3 text-secondary" style="font-size: 0.7rem; letter-spacing: 1px;">© 2026 NEXUSTECH ELITE INTERFACES. SIGNATURE ENCRYPTED: <strong class="text-primary">SHA-256/D78E09B</strong></span>
+            </address>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
